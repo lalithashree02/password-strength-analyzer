@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1a">
+  <title>Sentinel | Password Strength Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">S</span>
+        <span>SENTINEL<span class="brand-sub">PASSWORD SECURITY</span></span>
+      </a>
+      <span class="status"><span class="status-dot"></span> LOCAL ANALYSIS</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> CYBERSECURITY TOOLKIT</div>
+      <h1>Test your password.<br><span>Strengthen your security.</span></h1>
+      <p class="hero-copy">Check password quality, discover weak patterns, and create a stronger password — right here in your browser-connected local app.</p>
+    </section>
+
+    <section class="analyzer-card">
+      <div class="card-heading">
+        <div>
+          <div class="section-kicker">01 / PASSWORD AUDIT</div>
+          <h2>Password strength analyzer</h2>
+        </div>
+        <div class="shield-icon">⬡</div>
+      </div>
+
+      <label for="passwordInput">ENTER PASSWORD</label>
+      <div class="input-wrap">
+        <input id="passwordInput" type="password" placeholder="Type a password to analyze..." autocomplete="off" spellcheck="false" maxlength="256">
+        <button id="togglePassword" class="visibility-btn" type="button" aria-label="Show password">SHOW</button>
+      </div>
+      <div class="privacy-note"><span>●</span> Your password is analyzed by this local app and is not stored.</div>
+
+      <div class="strength-row">
+        <span class="section-kicker">STRENGTH LEVEL</span>
+        <strong id="strengthLabel" class="strength-label neutral">Waiting for input</strong>
+      </div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <div class="meter-meta"><span>WEAK</span><span>FAIR</span><span>STRONG</span><span>VERY STRONG</span></div>
+
+      <div class="results-grid">
+        <div class="result-panel">
+          <div class="panel-title">SECURITY CHECKLIST</div>
+          <ul id="checkList" class="check-list">
+            <li class="empty-state">Your password checks will appear here.</li>
+          </ul>
+        </div>
+        <div class="result-panel suggestions-panel">
+          <div class="panel-title">RECOMMENDATIONS</div>
+          <ul id="suggestionList" class="suggestion-list">
+            <li class="empty-state">Enter a password to receive recommendations.</li>
+          </ul>
+          <div class="entropy-box">
+            <span>ESTIMATED ENTROPY</span>
+            <strong id="entropyValue">— bits</strong>
+            <small>Approximate educational estimate, not a crack-time prediction.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="generator-card">
+      <div class="generator-copy">
+        <div class="section-kicker">02 / SECURE GENERATOR</div>
+        <h2>Need a stronger password?</h2>
+        <p>Generate a random password using Python's cryptographically secure random generator.</p>
+      </div>
+      <div class="generator-controls">
+        <label for="lengthRange">LENGTH <strong id="lengthValue">18</strong></label>
+        <input id="lengthRange" type="range" min="12" max="32" value="18">
+        <button id="generateBtn" class="primary-btn" type="button">✦ Generate secure password</button>
+        <div id="generatedWrap" class="generated-wrap hidden">
+          <code id="generatedPassword"></code>
+          <button id="copyBtn" class="copy-btn" type="button">COPY</button>
+        </div>
+        <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer>
+      <span>SENTINEL · PASSWORD STRENGTH ANALYZER</span>
+      <span>Built with Python + Flask</span>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
